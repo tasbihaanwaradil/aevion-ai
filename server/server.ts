@@ -21,12 +21,15 @@ import reminderRoutes from "./routes/Reminderroutes.js";
 import { rehydrateReminderTimers } from "./utils/Reminderscheduler.js";
 import slideRoutes from "./routes/Slideroutes.js";
 import contactRouter from "./routes/contact.js";
+import AdminAuthRoutes from "./routes/AdminAuthRoutes.js";
+import AdminTeacherRoutes from "./routes/AdminTeacherRoutes.js";
 
 
 declare module "express-session" {
   interface SessionData {
     isLoggedIn: boolean;
     teacherId: string;
+    adminId?: string;
   }
 }
 
@@ -89,8 +92,9 @@ app.use("/api/teacher", TeacherRouter);
 app.use("/api/session", sessionRoutes);
 app.use("/api/reminders", reminderRoutes);
 app.use("/api/slides", slideRoutes);
-   app.use("/api/contact", contactRouter);
-
+app.use("/api/contact", contactRouter);
+app.use("/api/admin-auth", AdminAuthRoutes);
+app.use("/api/admin/teachers", AdminTeacherRoutes);
 
 initSocket(httpServer, sessionMiddleware);
 
