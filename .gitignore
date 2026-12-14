@@ -11,3 +11,4 @@ client/node_modules
 
 #Deployment 
 /server/dist/
+scripts
